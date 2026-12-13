@@ -1,0 +1,18 @@
+
+-- ✦ CHRISTALL HUB LOADER ✦
+-- BY CHRISTALL
+
+local URL = "https://raw.githubusercontent.com/zhaoyichan1-creator/CHRISTALL-HUB/main/main.lua"
+
+local success, result = pcall(function()
+    local source = game:HttpGet(URL)
+    local scriptFunction = loadstring(source)
+
+    assert(scriptFunction, "Failed to compile CHRISTALL HUB")
+
+    return scriptFunction()
+end)
+
+if not success then
+    warn("[CHRISTALL HUB] Error: " .. tostring(result))
+end
